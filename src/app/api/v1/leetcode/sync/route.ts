@@ -9,7 +9,8 @@ function corsHeaders(origin: string | null): HeadersInit {
     origin &&
     (origin === "https://leetcode.com" ||
       origin.startsWith("chrome-extension://") ||
-      origin.startsWith("http://localhost:"))
+      origin.startsWith("http://localhost:") ||
+      origin.endsWith(".vercel.app"))
       ? origin
       : "https://leetcode.com";
 

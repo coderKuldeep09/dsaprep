@@ -44,6 +44,29 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ company?: string; bookmarked?: string; view?: string }>;
 }) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] p-6">
+        <div className="max-w-lg rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-xs">
+          <h1 className="text-lg font-semibold text-[var(--text-primary)]">
+            Environment Variables Required
+          </h1>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Add <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>{" "}
+            (or <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>) in
+            your deployment settings and redeploy.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   const params = await searchParams;
   const supabase = await createClient();
 
