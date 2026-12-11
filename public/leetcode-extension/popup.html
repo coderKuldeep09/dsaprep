@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PrepPulse Sync</title>
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+      }
+      h1 { font-size: 14px; margin: 0 0 4px; }
+      p { font-size: 11px; color: #94a3b8; margin: 0 0 12px; }
+      label { display: block; font-size: 11px; color: #cbd5e1; margin: 8px 0 4px; }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+      button {
+        width: 100%;
+        margin-top: 10px;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #ffffff;
+        background: #4f46e5;
+      }
+      button.secondary { background: #059669; }
+      #status { margin-top: 10px; font-size: 11px; color: #a5b4fc; min-height: 16px; }
+    </style>
+  </head>
+  <body>
+    <h1>PrepPulse LeetCode Sync</h1>
+    <p>Auto-updates solved problems when LeetCode shows Accepted.</p>
+
+    <label for="appUrl">PrepPulse URL</label>
+    <input id="appUrl" type="text" placeholder="http://localhost:3000" />
+
+    <label for="leetcodeUsername">LeetCode Username</label>
+    <input id="leetcodeUsername" type="text" placeholder="your_leetcode_handle" />
+
+    <label for="bearerToken">PrepPulse Bearer JWT Token</label>
+    <input id="bearerToken" type="password" placeholder="Paste Bearer JWT from Settings" />
+
+    <button id="saveBtn" type="button">Save Settings</button>
+    <button id="syncAllBtn" class="secondary" type="button">
+      Sync All Past Solved from LeetCode
+    </button>
+    <div id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

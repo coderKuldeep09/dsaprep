@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PrepPulse LeetCode Auto-Sync",
+  "version": "1.0.0",
+  "description": "Automatically marks problems Solved in your PrepPulse tracker right after you get Accepted on LeetCode.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PrepPulse LeetCode Sync"
+  }
+}
